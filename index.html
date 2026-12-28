@@ -274,10 +274,12 @@
   .dock-btn .run{width:4.5px;height:4.5px;border-radius:50%;background:rgba(255,255,255,.95);
     box-shadow:0 1px 3px rgba(50,5,25,.6);margin-top:4px;opacity:0;transition:opacity .2s}
   .dock-btn.running .run{opacity:1}
-  .dock-btn .tip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(4px);
-    background:rgba(40,36,44,.88);color:#fff;font-size:12.5px;font-weight:500;padding:4px 11px;border-radius:7px;
-    white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+  .dock-btn .tip{position:absolute;bottom:calc(100% + 30px);left:50%;transform:translateX(-50%) translateY(4px);z-index:20;
+    background:rgba(40,36,44,.92);color:#fff;font-size:12.5px;font-weight:500;line-height:1.35;padding:5px 12px;border-radius:7px;
+    white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 6px 18px rgba(40,5,25,.35)}
+  .dock-btn:hover{z-index:30}
   .dock-btn:hover .tip{opacity:1;transform:translateX(-50%)}
+  @media (hover:none){.dock-btn .tip{display:none}}
   .dock-sep{width:1px;align-self:stretch;margin:4px 3px;background:rgba(255,255,255,.5)}
 
   .preview-tag{position:absolute;left:14px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:390;
