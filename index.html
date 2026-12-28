@@ -1022,7 +1022,8 @@
         '  <span class="c">stack</span>    teknologi andalan\n' +
         '  <span class="c">kontak</span>   cara menghubungi\n' +
         '  <span class="c">kopi</span>     pesan kopi\n' +
-        '  <span class="c">clear</span>    bersihkan layar');
+        '  <span class="c">clear</span>    bersihkan layar\n' +
+        '<span class="y">Bahasa Indonesia juga bisa:</span> siapa, bantuan, tentang, hubungi, bersihkan');
     },
     whoami: function(){
       print('<span class="g">Egova Flavia</span> (@egovaflavia) — Web Architect dari Padang, Sumatera Barat.\n' +
@@ -1052,6 +1053,8 @@
     },
     clear: function(){ termOut.innerHTML = ""; }
   };
+  var ALIAS = {siapa:"whoami", tentang:"whoami", profil:"whoami", bantuan:"help", tolong:"help", "?" :"help", projects:"proyek", project:"proyek", homeserver:"server", teknologi:"stack", contact:"kontak", hubungi:"kontak", coffee:"kopi", bersihkan:"clear", cls:"clear", date:"tanggal", waktu:"tanggal", mottohidup:"motto"};
+  Object.keys(ALIAS).forEach(function(k){ CMDS[k] = CMDS[ALIAS[k]]; });
   CMDS["sudo kopi"] = function(){ print('<span class="g">Permission granted.</span> Kopi level admin disajikan.'); CMDS.kopi(); };
   function runCmd(raw){
     var cmd = raw.trim().toLowerCase();
