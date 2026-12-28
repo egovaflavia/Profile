@@ -376,9 +376,9 @@
 
   <!-- Menu bar -->
   <header class="menubar">
-    <button class="os" data-menu="os" aria-haspopup="true" aria-label="Menu EgovaOS">
+    <button class="os" data-menu="os" aria-haspopup="true" aria-label="Menu Egova">
       <svg class="gadang-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 20 L10 6 L14 15 L20 3 L26 15 L30 6 L38 20 L32 20 L32 27 L8 27 L8 20 Z" fill="currentColor"/></svg>
-      EgovaOS
+      Egova
     </button>
     <span class="appname" id="active-app">Selamat Datang</span>
     <button class="menu-item" data-menu="file">Berkas</button>
@@ -465,7 +465,7 @@
         </button>
       </div>
       <p class="hint">
-        <span><b>EgovaOS</b> · egova.my.id</span>
+        <span><b>Egova Flavia</b> · egova.my.id</span>
         <span>Seret judul jendela untuk memindahkan</span>
         <span><kbd>Ctrl</kbd>+<kbd>K</kbd> Spotlight</span>
         <span>Klik ikon di Dock untuk membuka aplikasi</span>
@@ -585,12 +585,12 @@
         <button class="light l-min" data-act="min" aria-label="Minimalkan ke Dock"><i>−</i></button>
         <button class="light l-max" data-act="max" aria-label="Perbesar jendela"><i>+</i></button>
       </div>
-      <span class="win-title"><span class="tile t-terminal"><span class="glyph">&gt;_</span></span>egova@egovaos: ~</span>
+      <span class="win-title"><span class="tile t-terminal"><span class="glyph">&gt;_</span></span>egova@tvbox: ~</span>
     </div>
     <div class="term" id="term-body">
       <div id="term-out"></div>
       <div class="term-input-row">
-        <span class="prompt">egova@egovaos:~$</span>
+        <span class="prompt">egova@tvbox:~$</span>
         <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Perintah terminal">
       </div>
     </div>
@@ -683,7 +683,7 @@
     </div>
   </section>
 
-  <p class="preview-tag">EgovaOS · dari homeserver di Padang</p>
+  <p class="preview-tag">Egova · dari homeserver di Padang</p>
 
   <!-- Dock -->
   <div class="dock-wrap">
@@ -874,7 +874,7 @@
   var pop = document.getElementById("menu-pop");
   var MENUS = {
     os: function(){
-      return '<div class="head">EgovaOS</div>' +
+      return '<div class="head">Egova</div>' +
         item("tentang","Tentang Egova Flavia") + item("welcome","Selamat Datang") + "<hr>" +
         '<button data-menu-act="dark">Mode Gelap<span class="key">' + (document.body.classList.contains("dark") ? "Nyala" : "Mati") + "</span></button>" +
         '<button data-menu-act="spot">Spotlight<span class="key">Ctrl K</span></button>';
@@ -1055,14 +1055,14 @@
   CMDS["sudo kopi"] = function(){ print('<span class="g">Permission granted.</span> Kopi level admin disajikan.'); CMDS.kopi(); };
   function runCmd(raw){
     var cmd = raw.trim().toLowerCase();
-    print('<span class="g">egova@egovaos:~$</span> ' + esc(raw));
+    print('<span class="g">egova@tvbox:~$</span> ' + esc(raw));
     if(!cmd) return;
     if(CMDS[cmd]) CMDS[cmd]();
     else if(cmd.indexOf("sudo") === 0) CMDS.sudo();
     else print('zsh: command not found: ' + esc(cmd) + ' — coba ketik <span class="c">help</span>');
     termBody.scrollTop = termBody.scrollHeight;
   }
-  print('Selamat datang di <span class="g">EgovaOS Terminal</span> — ketik <span class="c">help</span> untuk mulai.');
+  print('Selamat datang di <span class="g">Terminal Egova</span> — ketik <span class="c">help</span> untuk mulai.');
   termInput.addEventListener("keydown", function(e){
     if(e.key === "Enter"){
       var v = termInput.value;
