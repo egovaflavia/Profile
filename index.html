@@ -3,409 +3,731 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Egova Flavia — Web Architect & Software Developer dari Padang, Sumatera Barat. Healthcare IT, founder LokerSumbar.info, membangun AI Career Platform dari homeserver sendiri. Agak-agak kiro-kiro.">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Egova Flavia — Agak-agak Kiro-kiro</title>
 <style>
-:root{
-  --bg:#070a08; --bg2:#0b100d; --panel:#0e1511; --panel2:#111a14;
-  --line:#1e2b22; --line2:#2a3d2f;
-  --ink:#d7e6da; --dim:#8fae97; --faint:#5c7563;
-  --green:#4ade80; --green2:#22c55e; --amber:#fbbf24; --red:#f87171; --cyan:#67e8f9;
-  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.65;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  background-image:radial-gradient(900px 500px at 85% -10%,rgba(34,197,94,.09),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(251,191,36,.05),transparent 60%)}
-::selection{background:var(--green2);color:#04120a}
-a{color:var(--green);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:3px}
-button{font-family:var(--mono);cursor:pointer}
-:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#1d1d1f; --muted:#6e6e73; --faint:#86868b;
+    --win:rgba(246,246,248,.92); --win-solid:#f5f5f7; --titlebar:rgba(236,236,240,.85);
+    --card:#fff; --line:rgba(0,0,0,.09); --hover:rgba(0,0,0,.055);
+    --blue:#0a84ff; --radius:14px;
+    --shadow:0 22px 70px rgba(30,8,20,.45),0 4px 18px rgba(30,8,20,.28);
+    --shadow-blur:0 12px 40px rgba(30,8,20,.32),0 2px 10px rgba(30,8,20,.2);
+  }
+  body.dark{
+    --ink:#f5f5f7; --muted:#a1a1a6; --faint:#8e8e93;
+    --win:rgba(38,38,42,.94); --win-solid:#2c2c30; --titlebar:rgba(48,48,54,.9);
+    --card:#3a3a40; --line:rgba(255,255,255,.12); --hover:rgba(255,255,255,.08);
+  }
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2rem}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ::selection{background:rgba(10,132,255,.28)}
 
-/* scanline sheen */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;
-  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.14) 3px 4px)}
+  .desktop{position:relative;height:100dvh;overflow:hidden;isolation:isolate}
 
-/* ── OS chrome bar ─────────────────────────────── */
-.chrome{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;
-  padding:10px 16px;background:rgba(9,13,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.dots{display:flex;gap:7px;flex:none}
-.dots i{width:12px;height:12px;border-radius:50%;display:block}
-.dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#4ade80}
-.chrome .path{color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chrome .path b{color:var(--ink);font-weight:600}
-.chrome .spacer{flex:1}
-.status{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:12.5px;white-space:nowrap}
-.status .led{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.palette-btn{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line2);
-  color:var(--dim);border-radius:8px;padding:7px 12px;font-size:13px;min-height:36px}
-.palette-btn:hover{border-color:var(--green2);color:var(--ink)}
-.palette-btn kbd{background:var(--bg2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;
-  padding:0 5px;font-family:var(--mono);font-size:11.5px;color:var(--amber)}
-@media(max-width:640px){.chrome .path{display:none}.status .clock{display:none}}
+  /* ---------- Wallpaper: senja Padang, songket, rumah gadang ---------- */
+  .wallpaper{position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(1100px 620px at 78% 8%, rgba(255,214,140,.95), rgba(255,214,140,0) 55%),
+      radial-gradient(900px 700px at 12% 88%, rgba(122,20,52,.85), rgba(122,20,52,0) 60%),
+      radial-gradient(760px 520px at 88% 82%, rgba(13,92,99,.75), rgba(13,92,99,0) 62%),
+      linear-gradient(158deg,#f6b352 0%,#e76f51 34%,#a4133c 62%,#3d0c3f 100%);
+  }
+  .wallpaper::before{ /* motif belah ketupat songket */
+    content:"";position:absolute;inset:0;opacity:.16;
+    background-image:
+      linear-gradient(45deg,transparent 46%,rgba(255,235,190,.9) 49%,rgba(255,235,190,.9) 51%,transparent 54%),
+      linear-gradient(-45deg,transparent 46%,rgba(255,235,190,.9) 49%,rgba(255,235,190,.9) 51%,transparent 54%);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(90% 80% at 50% 40%,#000 30%,transparent 100%);
+            mask-image:radial-gradient(90% 80% at 50% 40%,#000 30%,transparent 100%);
+  }
+  .wallpaper svg{position:absolute;inset:auto 0 0 0;width:100%;height:46%;display:block}
+  .sun{position:absolute;top:9%;right:14%;width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle,#fff3d6 0%,#ffd98a 55%,rgba(255,190,90,0) 72%);filter:blur(1px)}
 
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* ---------- Menu bar ---------- */
+  .menubar{position:absolute;top:0;left:0;right:0;height:34px;z-index:500;
+    display:flex;align-items:center;gap:2px;padding:0 12px;
+    background:rgba(255,244,230,.34);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+    color:#fff;text-shadow:0 1px 4px rgba(60,10,30,.45);font-size:13.5px}
+  .menubar button{padding:2px 10px;border-radius:6px;min-height:26px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .menubar button:hover,.menubar button.on{background:rgba(255,255,255,.28)}
+  .menubar .os{font-weight:700}
+  .menubar .appname{font-weight:700}
+  .menubar .spacer{flex:1}
+  .menubar .status{display:flex;align-items:center;gap:2px}
+  .menubar .clock{font-variant-numeric:tabular-nums;padding:2px 8px;white-space:nowrap}
+  .menubar svg{width:17px;height:17px;flex:none}
+  .gadang-mark{width:20px;height:16px;flex:none}
 
-/* ── Hero ──────────────────────────────────────── */
-.hero{padding:56px 0 34px}
-.boot{color:var(--faint);font-size:13.5px;min-height:88px;margin:0 0 26px;white-space:pre-wrap}
-.boot .ok{color:var(--green)}
-.prompt-line{color:var(--dim);font-size:14px;margin:0}
-.prompt-line .u{color:var(--green)} .prompt-line .p{color:var(--cyan)}
-h1{margin:10px 0 4px;font-size:clamp(44px,9.5vw,104px);line-height:.98;letter-spacing:-.02em;font-weight:800;color:#f2f8f3}
-h1 .cursor{display:inline-block;width:.52em;height:.86em;background:var(--green);vertical-align:-.08em;margin-left:.08em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.role{font-size:clamp(16px,2.6vw,21px);color:var(--ink);margin:14px 0 0;max-width:44em}
-.role .hl{color:var(--amber)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--dim);font-size:13.5px;margin:18px 0 0;padding:0;list-style:none}
-.meta b{color:var(--ink);font-weight:600}
-.motto{display:inline-block;margin-top:26px;border:1.5px dashed var(--amber);color:var(--amber);
-  padding:8px 16px;border-radius:6px;transform:rotate(-1.6deg);font-size:15px;letter-spacing:.02em;background:rgba(251,191,36,.05)}
-.motto small{display:block;color:var(--dim);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;transform:none}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:8px;
-  font-size:14.5px;border:1px solid var(--line2);color:var(--ink);background:var(--panel)}
-.btn:hover{text-decoration:none;border-color:var(--green2)}
-.btn.primary{background:var(--green2);border-color:var(--green2);color:#04120a;font-weight:700}
-.btn.primary:hover{background:var(--green)}
-.btn .pre{opacity:.65;font-weight:400}
+  .menu-pop{position:absolute;top:38px;z-index:600;min-width:230px;padding:6px;border-radius:12px;
+    background:var(--win);backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7);
+    box-shadow:var(--shadow-blur);border:1px solid var(--line);display:none}
+  .menu-pop.show{display:block;animation:pop .14s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+  .menu-pop button{display:flex;width:100%;align-items:center;gap:9px;padding:6px 10px;border-radius:7px;font-size:13.5px;text-align:left}
+  .menu-pop button:hover{background:var(--blue);color:#fff}
+  .menu-pop button .key{margin-left:auto;color:var(--faint);font-size:12px}
+  .menu-pop button:hover .key{color:rgba(255,255,255,.85)}
+  .menu-pop hr{border:0;border-top:1px solid var(--line);margin:5px 10px}
+  .menu-pop .head{padding:6px 10px 2px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .cc-row{display:flex;align-items:center;gap:10px;padding:7px 10px;font-size:13.5px}
+  .cc-row small{display:block;color:var(--muted);font-size:11.5px}
+  .menu-pop button.switch{margin-left:auto;width:42px;height:25px;min-height:25px;padding:0;border-radius:99px;background:#c7c7cc;position:relative;transition:background .2s;flex:none}
+  .menu-pop button.switch:hover{background:#c7c7cc}
+  .menu-pop button.switch[aria-checked="true"]{background:#30d158}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+  .switch[aria-checked="true"]{background:#30d158}
+  .switch[aria-checked="true"]::after{left:19px}
 
-/* ── Terminal window ───────────────────────────── */
-.term{margin:44px 0 8px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#0a0f0c;
-  box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(74,222,128,.04),0 0 80px rgba(34,197,94,.06)}
-.term-head{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
-.term-head .title{color:var(--dim);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term-head .tab{margin-left:auto;color:var(--faint);font-size:12px;border:1px solid var(--line);border-radius:5px;padding:1px 8px;white-space:nowrap}
-.term-body{padding:18px 18px 8px;height:330px;overflow-y:auto;font-size:14px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-.term-body p{margin:0 0 6px;white-space:pre-wrap;word-break:break-word}
-.term-body .cmd{color:#f2f8f3}
-.term-body .cmd .u{color:var(--green)} .term-body .cmd .p{color:var(--cyan)}
-.term-body .out{color:var(--dim)}
-.term-body .out b{color:var(--ink)} .term-body .out .a{color:var(--amber)} .term-body .out .g{color:var(--green)}
-.term-input{display:flex;align-items:center;gap:8px;padding:10px 18px 16px;font-size:14px}
-.term-input .u{color:var(--green);white-space:nowrap}.term-input .p{color:var(--cyan);white-space:nowrap}
-.term-input input{flex:1;min-width:0;background:none;border:0;color:#f2f8f3;font-family:var(--mono);font-size:14px;outline:none;caret-color:var(--green);min-height:36px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
-.chip{background:var(--panel);border:1px solid var(--line2);color:var(--dim);border-radius:999px;
-  padding:7px 14px;font-size:13px;min-height:36px}
-.chip:hover{color:var(--green);border-color:var(--green2)}
-.chip::before{content:"$ ";color:var(--faint)}
+  /* ---------- Desktop icons ---------- */
+  .desk-icons{position:absolute;top:52px;right:16px;z-index:5;display:flex;flex-direction:column;gap:18px;align-items:center}
+  .desk-icon{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;padding:6px 2px;border-radius:10px}
+  .desk-icon span{font-size:12px;font-weight:500;color:#fff;text-align:center;line-height:1.25;
+    text-shadow:0 1px 5px rgba(50,5,25,.75),0 0 2px rgba(50,5,25,.6);padding:1px 6px;border-radius:5px}
+  .desk-icon:focus-visible span,.desk-icon:active span{background:rgba(10,84,200,.75)}
+  .tile{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none;
+    box-shadow:0 6px 16px rgba(40,5,25,.35),inset 0 1px 0 rgba(255,255,255,.45);position:relative}
+  .tile svg{width:28px;height:28px}
+  .tile .glyph{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .t-welcome{background:linear-gradient(150deg,#ffb340,#ff5e62 58%,#c9184a)}
+  .t-tentang{background:linear-gradient(150deg,#64d2ff,#0a84ff 60%,#5e5ce6)}
+  .t-proyek{background:linear-gradient(160deg,#ffd60a,#ff9f0a)}
+  .t-terminal{background:linear-gradient(160deg,#48484f,#151517)}
+  .t-server{background:linear-gradient(150deg,#30d5c8,#0a7c86 65%,#0b4f6c)}
+  .t-kontak{background:linear-gradient(150deg,#63e06b,#1faa3d 65%,#0b7a55)}
+  .t-spot{background:linear-gradient(150deg,#bf5af2,#7d3ff2 65%,#3b2fb8)}
 
-/* ── Sections ──────────────────────────────────── */
-section{padding:52px 0 6px}
-.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-.sec-head .no{color:var(--amber);font-size:13px}
-h2{margin:0;font-size:clamp(24px,4.4vw,36px);letter-spacing:-.01em;color:#f2f8f3}
-.sec-cmd{color:var(--faint);font-size:13px;margin:0 0 24px}
-.sec-cmd .u{color:var(--green)}
-.lead{color:var(--dim);max-width:46em;margin:0 0 26px}
-.lead b{color:var(--ink)}
+  /* ---------- Windows ---------- */
+  .window{position:absolute;z-index:10;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;
+    background:var(--win);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.35);box-shadow:var(--shadow-blur);
+    max-height:calc(100dvh - 150px);transition:opacity .18s ease,transform .22s ease}
+  .window.focused{box-shadow:var(--shadow)}
+  .window.closed{display:none}
+  .window.minimizing{opacity:0;transform:translateY(46vh) scale(.25);pointer-events:none}
+  .window.opening{animation:winopen .26s cubic-bezier(.2,1.2,.3,1)}
+  @keyframes winopen{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+  .window.maximized{left:10px!important;right:10px;top:44px!important;width:auto!important;height:calc(100dvh - 138px);max-height:none}
+  .titlebar{height:42px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;
+    background:var(--titlebar);border-bottom:1px solid var(--line);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+  .titlebar:active{cursor:grabbing}
+  .window:not(.focused) .titlebar{opacity:.72}
+  .lights{display:flex;gap:8px}
+  .light{width:13px;height:13px;min-height:13px;border-radius:50%;display:grid;place-items:center;
+    font-size:9px;font-weight:800;color:rgba(0,0,0,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+  .light i{font-style:normal;opacity:0;line-height:1}
+  .lights:hover .light i{opacity:1}
+  .l-close{background:#ff5f57}.l-min{background:#febc2e}.l-max{background:#28c840}
+  .window:not(.focused) .light{background:#c9c9cf}
+  .win-title{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden}
+  .win-title .tile{width:20px;height:20px;border-radius:5px;box-shadow:none}
+  .win-title .tile svg{width:13px;height:13px}
+  .win-title .tile .glyph{font-size:11px}
+  .win-body{overflow:auto;padding:22px;overscroll-behavior:contain}
+  .win-body::-webkit-scrollbar{width:9px}
+  .win-body::-webkit-scrollbar-thumb{background:rgba(120,120,130,.45);border-radius:99px;border:2px solid transparent;background-clip:content-box}
 
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
-.card:hover{border-color:var(--line2)}
-.card .file{color:var(--faint);font-size:12.5px;margin:0 0 12px}
-.card .file .perm{color:var(--green)}
-.card h3{margin:0 0 8px;font-size:18px;color:#f2f8f3}
-.card p{margin:0;color:var(--dim);font-size:14px}
-.card p b{color:var(--ink)}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;padding:0;list-style:none}
-.tags li{font-size:12px;color:var(--dim);border:1px solid var(--line2);border-radius:5px;padding:3px 9px}
-.tags li::before{content:"--";color:var(--faint)}
+  /* Welcome */
+  #win-welcome{left:max(14px,calc(50% - 350px));top:64px;width:min(700px,calc(100vw - 28px))}
+  .welcome-hero{display:flex;gap:22px;align-items:center}
+  .avatar{width:104px;height:104px;border-radius:26px;flex:none;display:grid;place-items:center;color:#fff;
+    font-size:52px;font-weight:800;background:linear-gradient(150deg,#ffb340,#ff5e62 55%,#a4133c);
+    box-shadow:0 14px 30px rgba(164,19,60,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#c9184a}
+  body.dark .eyebrow{color:#ff8fa3}
+  h1{font-size:clamp(30px,4.6vw,42px);letter-spacing:-.022em;line-height:1.08;margin:5px 0 8px}
+  h2{font-size:20px;letter-spacing:-.015em;margin-bottom:8px}
+  .lede{font-size:15.5px;line-height:1.55;color:var(--muted)}
+  .lede b{color:var(--ink)}
+  .motto{margin-top:10px;font-size:14px;font-style:italic;color:var(--muted)}
+  .motto b{color:#c9184a;font-style:normal}
+  body.dark .motto b{color:#ff8fa3}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;font-size:14px;font-weight:600;
+    background:var(--hover);transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:hover{background:#0071e3}
+  .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:left;transition:transform .15s,box-shadow .15s;width:100%}
+  .role:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(40,10,30,.14)}
+  .role .tile{width:38px;height:38px;border-radius:10px;margin-bottom:10px}
+  .role .tile svg{width:21px;height:21px}
+  .role h3{font-size:14.5px;margin-bottom:4px}
+  .role p{font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .hint{margin-top:18px;font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 16px}
+  kbd{font-family:inherit;font-size:11.5px;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}
 
-/* project rows */
-.proj{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:24px;margin-bottom:16px}
-.proj-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.proj h3{margin:0;font-size:21px;color:#f2f8f3}
-.badge{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 11px;border:1px solid}
-.badge.live{color:var(--green);border-color:var(--green2);background:rgba(34,197,94,.08)}
-.badge.build{color:var(--amber);border-color:#92600a;background:rgba(251,191,36,.07)}
-.proj p{color:var(--dim);margin:10px 0 0;max-width:48em;font-size:14.5px}
-.proj p b{color:var(--ink)}
-.proj .linkrow{margin-top:16px;font-size:14px}
-.progress{margin-top:18px;font-size:13px;color:var(--faint)}
-.progress .bar{color:var(--amber);letter-spacing:1px;word-break:break-all}
+  /* Tentang */
+  #win-tentang{left:9%;top:86px;width:min(660px,calc(100vw - 28px))}
+  .profile{display:flex;gap:20px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .profile .avatar{width:84px;height:84px;font-size:42px;border-radius:22px}
+  .profile h2{font-size:26px;margin:0}
+  .handle{color:var(--blue);font-weight:600;font-size:14px}
+  .loc{color:var(--muted);font-size:13.5px;margin-top:3px;display:flex;align-items:center;gap:5px}
+  .loc svg{width:14px;height:14px}
+  .sect{margin-top:18px}
+  .sect h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .sect p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .sect p b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;font-weight:600;padding:6px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+  .chip.hot{background:linear-gradient(140deg,#ff9f0a,#ff5e62);color:#fff;border:0}
+  .fact-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .fact b{display:block;font-size:14px;margin-bottom:2px}
+  .fact span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
 
-/* neofetch */
-.fetch{display:grid;grid-template-columns:auto 1fr;gap:8px 44px;border:1px solid var(--line);border-radius:12px;
-  background:#0a0f0c;padding:28px;overflow:hidden}
-.ascii{color:var(--green2);font-size:12.5px;line-height:1.35;white-space:pre;margin:0;opacity:.9}
-.specs{margin:0;padding:0;list-style:none;font-size:14px;min-width:0}
-.specs li{padding:3px 0;color:var(--dim);word-break:break-word}
-.specs b{color:var(--amber);font-weight:600}
-.specs .who{color:#f2f8f3;font-weight:700}
-.specs .rule{color:var(--faint)}
-@media(max-width:720px){.fetch{grid-template-columns:1fr}.ascii{font-size:11px}}
+  /* Proyek / Finder */
+  #win-proyek{left:19%;top:72px;width:min(780px,calc(100vw - 28px));height:min(540px,calc(100dvh - 150px))}
+  .finder{display:flex;flex:1;min-height:0}
+  .sidebar{width:178px;flex:none;padding:16px 10px;border-right:1px solid var(--line);background:rgba(127,127,140,.07)}
+  .sidebar h4{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:4px 10px 7px}
+  .side-item{display:flex;align-items:center;gap:9px;width:100%;padding:6px 10px;border-radius:8px;font-size:13.5px;text-align:left}
+  .side-item svg{width:16px;height:16px;color:var(--blue);flex:none}
+  .side-item:hover{background:var(--hover)}
+  .side-item.active{background:rgba(10,132,255,.16);font-weight:600}
+  .finder-main{flex:1;overflow:auto;padding:18px 20px;min-width:0}
+  .finder-main h2{font-size:22px}
+  .finder-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .proj{display:flex;gap:15px;align-items:flex-start;width:100%;text-align:left;padding:15px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);margin-bottom:11px;transition:transform .15s,box-shadow .15s}
+  .proj:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(40,10,30,.13)}
+  .proj .tile{width:48px;height:48px;border-radius:12px}
+  .proj .tile svg{width:26px;height:26px}
+  .proj h3{font-size:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .badge{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2.5px 8px;border-radius:99px}
+  .b-live{background:rgba(48,209,88,.18);color:#128a3e}
+  .b-build{background:rgba(255,159,10,.2);color:#b25e00}
+  .b-work{background:rgba(10,132,255,.16);color:#0060ce}
+  body.dark .b-live{color:#5ee08a}body.dark .b-build{color:#ffb340}body.dark .b-work{color:#64b5ff}
+  .proj p{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:4px}
+  .proj .meta{font-size:12px;color:var(--faint);margin-top:7px;font-weight:600}
+  .proj .chev{margin-left:auto;color:var(--faint);font-size:20px;align-self:center;flex:none}
 
-/* stack ls */
-.ls{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 22px}
-.ls-row{display:grid;grid-template-columns:150px 1fr;gap:8px 24px;padding:15px 0;border-bottom:1px dashed var(--line)}
-.ls-row:last-child{border-bottom:0}
-.ls-row .dir{color:var(--cyan);font-size:14px}
-.ls-row .items{color:var(--dim);font-size:14px}
-.ls-row .items b{color:var(--ink);font-weight:600}
-@media(max-width:600px){.ls-row{grid-template-columns:1fr}}
+  /* Terminal */
+  #win-terminal{left:29%;top:118px;width:min(650px,calc(100vw - 28px))}
+  .term{background:#16161a;color:#e8e8ec;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:13.5px;line-height:1.65;padding:16px 18px;min-height:min(320px,52dvh);flex:1;overflow:auto;cursor:text}
+  .term .g{color:#30d158}.term .y{color:#ffd60a}.term .c{color:#64d2ff}.term .p{color:#ff8fa3}.term .d{color:#8e8e93}
+  .term-line{white-space:pre-wrap;word-break:break-word}
+  .term-input-row{display:flex;gap:8px;align-items:baseline}
+  .term-input-row .prompt{color:#30d158;white-space:nowrap}
+  #term-input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;caret-color:#30d158;min-height:22px;min-width:0}
+  .term-quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;background:#1e1e24;border-top:1px solid rgba(255,255,255,.08)}
+  .term-quick button{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#c7c7cc;background:rgba(255,255,255,.09);
+    padding:5px 12px;border-radius:99px;min-height:30px}
+  .term-quick button:hover{background:rgba(48,209,88,.3);color:#fff}
 
-/* contact */
-.contact-box{border:1px solid var(--line2);border-radius:12px;background:linear-gradient(160deg,var(--panel2),var(--panel));padding:30px}
-.contact-box h3{margin:0 0 8px;font-size:clamp(21px,3.6vw,28px);color:#f2f8f3}
-.contact-box p{color:var(--dim);margin:0;max-width:44em}
-.socials{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:24px}
-@media(max-width:680px){.socials{grid-template-columns:1fr}}
-.socials a{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px dashed var(--line);
-  color:var(--ink);font-size:14.5px;min-height:46px;align-items:center}
-.socials a:hover{text-decoration:none;color:var(--green)}
-.socials a .svc{color:var(--faint)}
-.socials a .arr{color:var(--amber)}
+  /* Homeserver */
+  #win-server{left:15%;top:96px;width:min(700px,calc(100vw - 28px))}
+  .neo{display:flex;gap:24px;flex-wrap:wrap}
+  .neo-art{font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.35;color:#c9184a;white-space:pre;flex:none}
+  body.dark .neo-art{color:#ff8fa3}
+  .neo table{border-collapse:collapse;font-size:13.5px}
+  .neo td{padding:3.5px 0;vertical-align:top}
+  .neo td:first-child{font-weight:700;color:#0a7c86;padding-right:16px;white-space:nowrap}
+  body.dark .neo td:first-child{color:#30d5c8}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-top:20px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+  .svc b{font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.22);flex:none}
+  .svc span{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.45}
 
-footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);font-size:13px;
-  display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-footer .exit{color:var(--green)}
+  /* Kontak */
+  #win-kontak{left:33%;top:104px;width:min(560px,calc(100vw - 28px))}
+  .cta-big{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;line-height:1.15}
+  .link-row{display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line);margin-top:10px;color:var(--ink);transition:transform .15s,box-shadow .15s}
+  .link-row:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px rgba(40,10,30,.13)}
+  .link-row .tile{width:40px;height:40px;border-radius:11px;font-size:17px;font-weight:800}
+  .link-row b{font-size:14.5px;display:block}
+  .link-row span{font-size:12.5px;color:var(--muted)}
+  .link-row .chev{margin-left:auto;color:var(--faint);font-size:19px}
+  .t-gh{background:linear-gradient(150deg,#48484f,#151517)}
+  .t-ig{background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 58%,#962fbf 82%,#4f5bd5)}
+  .t-th{background:linear-gradient(150deg,#3a3a40,#000)}
+  .t-fb{background:linear-gradient(150deg,#3b9bff,#0866ff)}
+  .t-web{background:linear-gradient(150deg,#ff9f0a,#c9184a)}
 
-/* ── Command palette ───────────────────────────── */
-.palette{position:fixed;inset:0;z-index:80;display:none;background:rgba(3,6,4,.72);backdrop-filter:blur(4px);padding:12vh 16px 16px}
-.palette.open{display:block}
-.palette-box{max-width:560px;margin:0 auto;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;
-  overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)}
-.palette-box input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:#f2f8f3;
-  font-family:var(--mono);font-size:16px;padding:18px 20px;outline:none;min-height:56px}
-.palette-list{list-style:none;margin:0;padding:8px;max-height:46vh;overflow-y:auto}
-.palette-list button{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;background:none;border:0;
-  color:var(--dim);padding:12px 14px;border-radius:8px;font-size:14.5px;min-height:46px;align-items:center}
-.palette-list button .cmd{color:var(--green)}
-.palette-list button.sel,.palette-list button:hover{background:rgba(34,197,94,.1);color:var(--ink)}
-.palette-foot{padding:10px 20px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;display:flex;gap:18px;flex-wrap:wrap}
-.palette-foot kbd{border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:var(--amber);font-family:var(--mono)}
+  /* ---------- Dock ---------- */
+  .dock-wrap{position:absolute;left:0;right:0;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:400;display:flex;justify-content:center;pointer-events:none;padding:0 10px}
+  .dock{pointer-events:auto;display:flex;align-items:flex-end;gap:7px;padding:9px 11px;border-radius:24px;
+    background:rgba(255,246,235,.34);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);
+    border:1px solid rgba(255,255,255,.45);box-shadow:0 18px 44px rgba(40,5,25,.4)}
+  .dock-btn{position:relative;display:flex;flex-direction:column;align-items:center;padding:0;min-height:0}
+  .dock-btn .tile{width:54px;height:54px;border-radius:14px;transition:transform .12s ease-out;transform-origin:bottom center}
+  .dock-btn .tile svg{width:30px;height:30px}
+  .dock-btn:active .tile{filter:brightness(.82)}
+  .dock-btn .run{width:4.5px;height:4.5px;border-radius:50%;background:rgba(255,255,255,.95);
+    box-shadow:0 1px 3px rgba(50,5,25,.6);margin-top:4px;opacity:0;transition:opacity .2s}
+  .dock-btn.running .run{opacity:1}
+  .dock-btn .tip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(4px);
+    background:rgba(40,36,44,.88);color:#fff;font-size:12.5px;font-weight:500;padding:4px 11px;border-radius:7px;
+    white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+  .dock-btn:hover .tip{opacity:1;transform:translateX(-50%)}
+  .dock-sep{width:1px;align-self:stretch;margin:4px 3px;background:rgba(255,255,255,.5)}
 
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .status .led,h1 .cursor{animation:none}
-}
+  .preview-tag{position:absolute;left:14px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:390;
+    font-size:11px;font-weight:600;letter-spacing:.04em;color:#fff;padding:5px 11px;border-radius:99px;
+    background:rgba(45,10,35,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3)}
+
+  /* ---------- Spotlight ---------- */
+  .spot-wrap{position:absolute;inset:0;z-index:700;display:none;justify-content:center;align-items:flex-start;padding-top:15dvh}
+  .spot-wrap.show{display:flex}
+  .spot{width:min(600px,calc(100vw - 28px));border-radius:18px;overflow:hidden;
+    background:rgba(248,248,250,.9);backdrop-filter:blur(34px) saturate(1.8);-webkit-backdrop-filter:blur(34px) saturate(1.8);
+    box-shadow:0 30px 80px rgba(30,5,25,.55);border:1px solid rgba(255,255,255,.5);animation:pop .16s ease}
+  body.dark .spot{background:rgba(44,44,50,.92)}
+  .spot-head{display:flex;align-items:center;gap:13px;padding:16px 20px}
+  .spot-head svg{width:24px;height:24px;color:var(--faint);flex:none}
+  #spot-input{flex:1;border:0;outline:0;background:none;font-size:24px;font-weight:300;color:var(--ink);min-width:0;min-height:34px}
+  #spot-input::placeholder{color:var(--faint)}
+  .spot-list{border-top:1px solid var(--line);padding:8px;max-height:46dvh;overflow:auto}
+  .spot-item{display:flex;align-items:center;gap:13px;width:100%;padding:9px 12px;border-radius:11px;text-align:left}
+  .spot-item .tile{width:36px;height:36px;border-radius:9px}
+  .spot-item .tile svg{width:20px;height:20px}
+  .spot-item b{font-size:15px;display:block}
+  .spot-item span{font-size:12.5px;color:var(--muted)}
+  .spot-item.sel,.spot-item:hover{background:var(--blue);color:#fff}
+  .spot-item.sel span,.spot-item:hover span{color:rgba(255,255,255,.85)}
+  .spot-empty{padding:22px;text-align:center;color:var(--muted);font-size:14px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+
+  /* ---------- Mobile: layar utama ala iOS ---------- */
+  @media (max-width:760px){
+    .menubar{height:44px;padding:0 14px;font-size:14px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .menubar .menu-item,.menubar .appname{display:none}
+    .menubar .os{font-size:15px}
+    .menubar .clock{font-weight:600}
+    .menu-pop{top:50px}
+    .sun{width:110px;height:110px;top:7%}
+    .desk-icons{top:74px;left:14px;right:14px;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:20px 8px}
+    .desk-icon{width:calc(25% - 6px)}
+    .tile{width:58px;height:58px;border-radius:15px}
+    .tile svg{width:31px;height:31px}
+    .desk-icon span{font-size:11.5px}
+    .window{left:8px!important;right:8px;top:54px!important;width:auto!important;
+      height:calc(100dvh - 158px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:none;border-radius:20px}
+    .window.maximized{left:8px!important;right:8px;top:54px!important;height:calc(100dvh - 158px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #win-proyek{height:calc(100dvh - 158px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .titlebar{cursor:default}
+    .win-body{padding:18px}
+    .welcome-hero{flex-direction:column;align-items:flex-start;gap:16px}
+    .avatar{width:82px;height:82px;font-size:42px;border-radius:22px}
+    .role-grid{grid-template-columns:1fr}
+    .profile{flex-direction:column;align-items:flex-start;gap:14px}
+    .fact-list{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .finder-main{padding:16px}
+    .neo{gap:14px}
+    .neo-art{font-size:10.5px}
+    .dock{gap:4px;padding:7px 8px;border-radius:24px;max-width:calc(100vw - 16px)}
+    .dock-btn .tile{width:44px;height:44px;border-radius:12px}
+    .dock-btn .tile svg{width:25px;height:25px}
+    .dock-btn .tile .glyph{font-size:19px}
+    .dock-sep{margin:3px 1px}
+    .dock-btn .tip{display:none}
+    .preview-tag{display:none}
+    .spot-wrap{padding-top:9dvh}
+    #spot-input{font-size:20px}
+    .term{min-height:0;flex:1}
+  }
 </style>
 </head>
 <body>
-
-<header class="chrome">
-  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="path"><b>egova@tvbox</b>: ~/portofolio — zsh</span>
-  <span class="spacer"></span>
-  <span class="status"><span class="led" aria-hidden="true"></span> online <span class="clock" id="clock"></span></span>
-  <button class="palette-btn" id="paletteOpen" type="button" aria-haspopup="dialog">⌘ perintah <kbd>Ctrl K</kbd></button>
-</header>
-
-<main class="wrap">
-
-  <!-- HERO -->
-  <div class="hero">
-    <p class="boot" id="boot" aria-hidden="true"></p>
-    <p class="prompt-line"><span class="u">egova@tvbox</span>:<span class="p">~</span>$ whoami</p>
-    <h1>EGOVA<br>FLAVIA<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="role">Web Architect &amp; Software Developer. Siang hari membangun sistem
-      <span class="hl">healthcare IT</span> untuk rumah sakit, malam hari membangun
-      <span class="hl">platform karier</span> untuk Sumatera Barat — semuanya dari
-      satu kotak TV kecil di rumah.</p>
-    <ul class="meta">
-      <li>📍 <b>Padang, Sumatera Barat</b></li>
-      <li>handle <b>@egovaflavia</b></li>
-      <li>status <b>terbuka untuk kolaborasi</b></li>
-    </ul>
-    <div>
-      <span class="motto"><small>motto hidup</small>“agak-agak kiro-kiro”</span>
-    </div>
-    <div class="cta">
-      <a class="btn primary" href="#kontak"><span class="pre">$</span> ./ngobrol.sh</a>
-      <a class="btn" href="#proyek"><span class="pre">$</span> cat proyek.md</a>
-    </div>
-
-    <!-- TERMINAL -->
-    <div class="term" id="terminal">
-      <div class="term-head">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="title">egova@tvbox: ~/portofolio — terminal interaktif, silakan ketik</span>
-        <span class="tab">zsh</span>
-      </div>
-      <div class="term-body" id="termBody" aria-live="polite"></div>
-      <form class="term-input" id="termForm">
-        <span class="u">egova@tvbox</span><span class="p">~</span><span aria-hidden="true">$</span>
-        <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-               placeholder="ketik 'help' lalu Enter…" aria-label="Perintah terminal">
-      </form>
-      <div class="chips" id="chips"></div>
-    </div>
+<div class="desktop" id="desktop">
+  <div class="wallpaper" aria-hidden="true">
+    <div class="sun"></div>
+    <svg viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,210 C240,120 420,170 660,120 C900,70 1120,150 1440,90 L1440,460 L0,460 Z" fill="rgba(90,16,52,.42)"/>
+      <path d="M0,300 C260,215 520,275 780,225 C1040,175 1240,255 1440,205 L1440,460 L0,460 Z" fill="rgba(52,8,44,.58)"/>
+      <path d="M0,390 C300,320 620,370 920,330 C1160,298 1320,345 1440,322 L1440,460 L0,460 Z" fill="rgba(26,4,30,.78)"/>
+    </svg>
+    <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="height:34%">
+      <!-- Siluet rumah gadang -->
+      <g fill="rgba(20,3,24,.88)">
+        <path d="M470 300 L560 205 L585 268 L640 178 L672 262 L720 150 L768 262 L800 178 L855 268 L880 205 L970 300 L905 300 L905 392 L535 392 L535 300 Z"/>
+        <rect x="560" y="392" width="18" height="52"/><rect x="640" y="392" width="18" height="52"/>
+        <rect x="711" y="392" width="18" height="52"/><rect x="782" y="392" width="18" height="52"/>
+        <rect x="862" y="392" width="18" height="52"/>
+      </g>
+      <g fill="rgba(255,205,120,.9)">
+        <rect x="600" y="322" width="26" height="38" rx="3"/><rect x="707" y="316" width="26" height="44" rx="3"/>
+        <rect x="814" y="322" width="26" height="38" rx="3"/>
+      </g>
+    </svg>
   </div>
 
-  <!-- TENTANG -->
-  <section id="tentang">
-    <div class="sec-head"><span class="no">01</span><h2>Satu orang, tiga topi</h2></div>
-    <p class="sec-cmd"><span class="u">$</span> ls -la ~/peran/</p>
-    <p class="lead">Saya tidak memisahkan “kerjaan” dan “mainan” terlalu kaku. Tiga peran ini
-      saling menghidupi: ketelitian dari rumah sakit, keberanian dari membangun produk sendiri,
-      dan rasa penasaran dari mengoprek server di rumah.</p>
-    <div class="grid3">
-      <article class="card">
-        <p class="file"><span class="perm">drwxr-xr-x</span> healthcare-it/</p>
-        <h3>🏥 Healthcare IT</h3>
-        <p>Di <b>Semen Padang Hospital</b>, saya membangun dan merawat sistem yang dipakai
-          tenaga medis setiap hari: <b>SIMRS</b>, Medical Check-Up, bridging
-          <b>BPJS &amp; JKN Mobile</b>, EMR, sampai SIMLAB. Di sini, bug bukan sekadar
-          bug — ada pasien di ujungnya.</p>
-        <ul class="tags"><li>SIMRS</li><li>EMR</li><li>BPJS</li><li>JKN Mobile</li><li>SIMLAB</li></ul>
-      </article>
-      <article class="card">
-        <p class="file"><span class="perm">drwxr-xr-x</span> founder/</p>
-        <h3>🚀 Founder</h3>
-        <p>Saya mendirikan <b>LokerSumbar.info</b> — info lowongan kerja untuk Sumatera Barat —
-          dan sekarang sedang menumbuhkannya menjadi <b>AI Career Platform</b>: bukan cuma
-          daftar lowongan, tapi teman yang membantu orang menyiapkan kariernya.</p>
-        <ul class="tags"><li>LokerSumbar</li><li>AI Career</li><li>Sumbar</li></ul>
-      </article>
-      <article class="card">
-        <p class="file"><span class="perm">drwxr-xr-x</span> tinkerer/</p>
-        <h3>🛠️ Pengoprek Server</h3>
-        <p>Situs yang sedang kamu baca ini tidak tinggal di cloud raksasa. Ia hidup di
-          <b>TVBox H96 Max W2</b> di rumah saya — Debian ARM64, aaPanel, dihubungkan ke
-          dunia lewat Cloudflare Tunnel. Kecil, hemat listrik, dan sepenuhnya milik sendiri.</p>
-        <ul class="tags"><li>H96 Max W2</li><li>Debian</li><li>aaPanel</li><li>Cloudflare</li></ul>
-      </article>
+  <!-- Menu bar -->
+  <header class="menubar">
+    <button class="os" data-menu="os" aria-haspopup="true" aria-label="Menu EgovaOS">
+      <svg class="gadang-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 20 L10 6 L14 15 L20 3 L26 15 L30 6 L38 20 L32 20 L32 27 L8 27 L8 20 Z" fill="currentColor"/></svg>
+      EgovaOS
+    </button>
+    <span class="appname" id="active-app">Selamat Datang</span>
+    <button class="menu-item" data-menu="file">Berkas</button>
+    <button class="menu-item" data-menu="window">Jendela</button>
+    <button class="menu-item" data-menu="help">Bantuan</button>
+    <div class="spacer"></div>
+    <div class="status">
+      <button id="cc-btn" aria-label="Pusat kontrol" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.6a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button id="spot-btn" aria-label="Spotlight, cari dan buka jendela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      </button>
+      <span class="clock" id="clock">—</span>
     </div>
-  </section>
+  </header>
 
-  <!-- PROYEK -->
-  <section id="proyek">
-    <div class="sec-head"><span class="no">02</span><h2>Yang sedang dibangun</h2></div>
-    <p class="sec-cmd"><span class="u">$</span> git log --oneline ~/proyek/</p>
+  <div class="menu-pop" id="menu-pop" role="menu"></div>
 
-    <article class="proj">
-      <div class="proj-top">
-        <h3>LokerSumbar.info</h3>
-        <span class="badge live">● live</span>
+  <!-- Ikon desktop -->
+  <nav class="desk-icons" aria-label="Ikon desktop">
+    <button class="desk-icon" data-open="tentang">
+      <span class="tile t-tentang"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c1.2-4 4.6-6 8.5-6s7.3 2 8.5 6z"/></svg></span>
+      <span>Tentang Saya</span>
+    </button>
+    <button class="desk-icon" data-open="proyek">
+      <span class="tile t-proyek"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h5l2.2 2.6h7.8A1.5 1.5 0 0 1 21 8.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" opacity=".92"/><path d="M3 9h18v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="rgba(255,255,255,.35)"/></svg></span>
+      <span>Proyek</span>
+    </button>
+    <button class="desk-icon" data-open="terminal">
+      <span class="tile t-terminal"><span class="glyph">&gt;_</span></span>
+      <span>Terminal</span>
+    </button>
+    <button class="desk-icon" data-open="server">
+      <span class="tile t-server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><circle cx="7.2" cy="7.25" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.2" cy="16.75" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+      <span>Homeserver</span>
+    </button>
+    <button class="desk-icon" data-open="kontak">
+      <span class="tile t-kontak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="m4 7 8 6 8-6" fill="none" stroke="rgba(0,90,40,.55)" stroke-width="1.8"/></svg></span>
+      <span>Kontak</span>
+    </button>
+  </nav>
+
+  <!-- ===== Jendela: Selamat Datang ===== -->
+  <section class="window focused" id="win-welcome" data-app="welcome" data-title="Selamat Datang" role="dialog" aria-label="Selamat datang">
+    <div class="titlebar">
+      <div class="lights">
+        <button class="light l-close" data-act="close" aria-label="Tutup jendela"><i>✕</i></button>
+        <button class="light l-min" data-act="min" aria-label="Minimalkan ke Dock"><i>−</i></button>
+        <button class="light l-max" data-act="max" aria-label="Perbesar jendela"><i>+</i></button>
       </div>
-      <p>Portal lowongan kerja Sumatera Barat yang saya bangun dan rawat sendiri, dari kode
-        sampai servernya. Berawal dari keresahan sederhana: info loker di daerah sering
-        tersebar, tidak rapi, dan sulit dipercaya. <b>LokerSumbar</b> merapikannya di satu tempat.</p>
-      <p class="linkrow"><a href="https://lokersumbar.info" target="_blank" rel="noopener">$ open lokersumbar.info ↗</a></p>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top">
-        <h3>AI Career Platform</h3>
-        <span class="badge build">◐ sedang dibangun</span>
+      <span class="win-title"><span class="tile t-welcome"><span class="glyph">E</span></span>Selamat Datang</span>
+    </div>
+    <div class="win-body">
+      <div class="welcome-hero">
+        <div class="avatar" aria-hidden="true">E</div>
+        <div>
+          <p class="eyebrow">Web Architect · Padang, Sumatera Barat</p>
+          <h1>Halo, saya Egova Flavia.</h1>
+          <p class="lede">Saya membangun sistem untuk <b>rumah sakit</b>, platform karier untuk <b>Sumatera Barat</b>, dan menjalankan semuanya dari <b>homeserver kecil</b> di rumah.</p>
+          <p class="motto">Motto hidup: <b>“agak-agak kiro-kiro”</b> — kira-kira, tapi pakai perhitungan.</p>
+        </div>
       </div>
-      <p>Langkah berikutnya dari LokerSumbar: platform karier berbantuan AI yang membantu
-        pencari kerja — terutama di Sumatera Barat — menemukan lowongan yang cocok,
-        menyiapkan CV, dan bertumbuh. Bukan menggantikan manusia, tapi menemani prosesnya.</p>
-      <p class="progress">build&nbsp; <span class="bar">[██████████████░░░░░░]</span> &nbsp;agak-agak kiro-kiro, tapi jalan terus</p>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top">
-        <h3>Sistem Informasi Rumah Sakit</h3>
-        <span class="badge live">● dipakai tiap hari</span>
+      <div class="btn-row">
+        <button class="btn primary" data-open="proyek">Lihat Proyek</button>
+        <button class="btn" data-open="tentang">Tentang Saya</button>
+        <button class="btn" data-open="kontak">Ayo Ngobrol</button>
       </div>
-      <p>Di Semen Padang Hospital: <b>SIMRS</b> dan modul-modulnya — Medical Check-Up,
-        rekam medis elektronik (<b>EMR</b>), laboratorium (<b>SIMLAB</b>), serta bridging
-        <b>BPJS Kesehatan</b> dan <b>JKN Mobile</b> agar antrean dan klaim tidak lagi
-        jadi drama harian.</p>
-    </article>
-  </section>
-
-  <!-- SERVER -->
-  <section id="server">
-    <div class="sec-head"><span class="no">03</span><h2>Server di ruang tamu</h2></div>
-    <p class="sec-cmd"><span class="u">$</span> neofetch</p>
-    <p class="lead">Banyak orang menyewa server. Saya memelihara satu. Kotak TV Android yang
-      disulap jadi homeserver ini menjalankan situs ini, LokerSumbar, dan eksperimen-eksperimen
-      lain — <b>24 jam, dari rumah di Padang</b>.</p>
-    <div class="fetch">
-      <pre class="ascii" aria-hidden="true">        /\
-       /  \
-      / /\ \
-     / /  \ \
-    /_/____\_\
-    |  ____  |
-    | |    | |
-    | | [] | |
-    | |____| |
-    |________|
-   rumah gadang
-   × tvbox server</pre>
-      <ul class="specs">
-        <li><span class="who">egova@tvbox</span></li>
-        <li><span class="rule">─────────────────────────</span></li>
-        <li><b>Host</b> &nbsp;&nbsp;&nbsp;H96 Max W2 (TVBox)</li>
-        <li><b>OS</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Debian 13 · ARM64</li>
-        <li><b>Panel</b> &nbsp;&nbsp;aaPanel</li>
-        <li><b>Tunnel</b> &nbsp;Cloudflare Tunnel</li>
-        <li><b>Deploy</b> &nbsp;GitHub → pull → live</li>
-        <li><b>Backup</b> &nbsp;otomatis tiap malam ke Drive</li>
-        <li><b>Situs ini</b> disajikan dari kotak itu, barusan</li>
-      </ul>
+      <div class="role-grid">
+        <button class="role" data-open="tentang">
+          <span class="tile t-tentang"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.1 5.2L19.5 9l-4 3.7 1.1 5.5L12 15.4l-4.6 2.8L8.5 12.7 4.5 9l5.4-.8z"/></svg></span>
+          <h3>Healthcare IT</h3>
+          <p>Semen Padang Hospital — SIMRS, bridging BPJS &amp; JKN Mobile, EMR, SIMLAB.</p>
+        </button>
+        <button class="role" data-open="proyek">
+          <span class="tile t-proyek"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h5l2.2 2.6h7.8A1.5 1.5 0 0 1 21 8.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span>
+          <h3>Founder LokerSumbar</h3>
+          <p>lokersumbar.info, dan sedang membangun AI Career Platform.</p>
+        </button>
+        <button class="role" data-open="server">
+          <span class="tile t-server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><circle cx="7.2" cy="7.25" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.2" cy="16.75" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Homeserver</h3>
+          <p>TVBox H96 Max W2, Debian ARM64, aaPanel, Cloudflare Tunnel.</p>
+        </button>
+      </div>
+      <p class="hint">
+        <span><b>EgovaOS</b> · egova.my.id</span>
+        <span>Seret judul jendela untuk memindahkan</span>
+        <span><kbd>Ctrl</kbd>+<kbd>K</kbd> Spotlight</span>
+        <span>Klik ikon di Dock untuk membuka aplikasi</span>
+      </p>
     </div>
   </section>
 
-  <!-- STACK -->
-  <section id="stack">
-    <div class="sec-head"><span class="no">04</span><h2>Peralatan sehari-hari</h2></div>
-    <p class="sec-cmd"><span class="u">$</span> ls ~/stack/</p>
-    <p class="lead">Alat boleh berganti, prinsipnya tetap: <b>pilih yang membosankan tapi
-      bisa diandalkan</b>, lalu rawat dengan sungguh-sungguh.</p>
-    <div class="ls">
-      <div class="ls-row"><span class="dir">backend/</span>
-        <span class="items"><b>Laravel 12/13</b> · Livewire 3 · Filament 4</span></div>
-      <div class="ls-row"><span class="dir">frontend/</span>
-        <span class="items"><b>Vue 3</b> · Tailwind CSS</span></div>
-      <div class="ls-row"><span class="dir">database/</span>
-        <span class="items"><b>MySQL</b> · PostgreSQL</span></div>
-      <div class="ls-row"><span class="dir">infra/</span>
-        <span class="items"><b>Docker</b> · Debian · aaPanel · Cloudflare Tunnel</span></div>
+  <!-- ===== Jendela: Tentang ===== -->
+  <section class="window closed" id="win-tentang" data-app="tentang" data-title="Tentang Saya" role="dialog" aria-label="Tentang saya">
+    <div class="titlebar">
+      <div class="lights">
+        <button class="light l-close" data-act="close" aria-label="Tutup jendela"><i>✕</i></button>
+        <button class="light l-min" data-act="min" aria-label="Minimalkan ke Dock"><i>−</i></button>
+        <button class="light l-max" data-act="max" aria-label="Perbesar jendela"><i>+</i></button>
+      </div>
+      <span class="win-title"><span class="tile t-tentang"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c1.2-4 4.6-6 8.5-6s7.3 2 8.5 6z"/></svg></span>Tentang Saya</span>
+    </div>
+    <div class="win-body">
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">E</div>
+        <div>
+          <h2>Egova Flavia</h2>
+          <p class="handle">@egovaflavia</p>
+          <p class="loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Padang, Sumatera Barat</p>
+          <p class="motto">“agak-agak kiro-kiro”</p>
+        </div>
+      </div>
+      <div class="sect">
+        <h3>Satu orang, tiga topi</h3>
+        <p>Di siang hari saya <b>Healthcare IT di Semen Padang Hospital</b> — mengurus SIMRS, bridging <b>BPJS &amp; JKN Mobile</b>, EMR, dan SIMLAB agar layanan rumah sakit tetap jalan. Di luar itu saya <b>founder LokerSumbar</b> dan sedang membangun <b>AI Career Platform</b> untuk membantu pencari kerja di Sumatera Barat.</p>
+      </div>
+      <div class="sect">
+        <h3>Fokus saat ini</h3>
+        <div class="fact-list">
+          <div class="fact"><b>Sistem rumah sakit</b><span>SIMRS, EMR, SIMLAB, bridging BPJS &amp; JKN Mobile</span></div>
+          <div class="fact"><b>AI Career Platform</b><span>Platform karier berbasis AI untuk Sumatera Barat</span></div>
+          <div class="fact"><b>LokerSumbar.info</b><span>Portal lowongan kerja Sumatera Barat</span></div>
+          <div class="fact"><b>Homeserver</b><span>TVBox H96 Max W2 menjalankan situs-situs saya</span></div>
+        </div>
+      </div>
+      <div class="sect">
+        <h3>Stack andalan</h3>
+        <div class="chips">
+          <span class="chip hot">Laravel</span><span class="chip">Livewire</span><span class="chip">Filament</span>
+          <span class="chip">Vue</span><span class="chip">MySQL</span><span class="chip">Debian</span><span class="chip">Cloudflare</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" data-open="kontak">Hubungi Saya</button>
+        <button class="btn" data-open="terminal">Buka Terminal</button>
+      </div>
     </div>
   </section>
 
-  <!-- KONTAK -->
-  <section id="kontak">
-    <div class="sec-head"><span class="no">05</span><h2>Punya ide? Ayo ngobrol.</h2></div>
-    <p class="sec-cmd"><span class="u">$</span> ./ngobrol.sh --terbuka-untuk-kolaborasi</p>
-    <div class="contact-box">
-      <h3>Terbuka untuk kolaborasi 🤝</h3>
-      <p>Proyek healthcare IT, platform karier, aplikasi web, atau sekadar tukar cerita soal
-        homeserver dan kopi — pintu terminal ini selalu terbuka. Sapa saya di mana pun
-        yang paling nyaman:</p>
-      <nav class="socials" aria-label="Tautan sosial">
-        <a href="https://github.com/egovaflavia" target="_blank" rel="noopener">
-          <span><span class="svc">github&nbsp;&nbsp;</span>github.com/egovaflavia</span><span class="arr">↗</span></a>
-        <a href="https://instagram.com/egova_flavia" target="_blank" rel="noopener">
-          <span><span class="svc">instagram&nbsp;</span>@egova_flavia</span><span class="arr">↗</span></a>
-        <a href="https://threads.net/@egova_flavia" target="_blank" rel="noopener">
-          <span><span class="svc">threads&nbsp;&nbsp;</span>@egova_flavia</span><span class="arr">↗</span></a>
-        <a href="https://facebook.com/egovaflavia" target="_blank" rel="noopener">
-          <span><span class="svc">facebook&nbsp;</span>facebook.com/egovaflavia</span><span class="arr">↗</span></a>
-        <a href="https://lokersumbar.info" target="_blank" rel="noopener">
-          <span><span class="svc">produk&nbsp;&nbsp;&nbsp;</span>lokersumbar.info</span><span class="arr">↗</span></a>
-      </nav>
+  <!-- ===== Jendela: Proyek (Finder) ===== -->
+  <section class="window closed" id="win-proyek" data-app="proyek" data-title="Proyek" role="dialog" aria-label="Proyek">
+    <div class="titlebar">
+      <div class="lights">
+        <button class="light l-close" data-act="close" aria-label="Tutup jendela"><i>✕</i></button>
+        <button class="light l-min" data-act="min" aria-label="Minimalkan ke Dock"><i>−</i></button>
+        <button class="light l-max" data-act="max" aria-label="Perbesar jendela"><i>+</i></button>
+      </div>
+      <span class="win-title"><span class="tile t-proyek"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h5l2.2 2.6h7.8A1.5 1.5 0 0 1 21 8.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span>Proyek</span>
+    </div>
+    <div class="finder">
+      <aside class="sidebar">
+        <h4>Favorit</h4>
+        <button class="side-item active" data-open="proyek"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h5l2.2 2.6h7.8A1.5 1.5 0 0 1 21 8.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Proyek</button>
+        <button class="side-item" data-open="tentang"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c1.2-4 4.6-6 8.5-6s7.3 2 8.5 6z"/></svg>Tentang Saya</button>
+        <button class="side-item" data-open="server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/></svg>Homeserver</button>
+        <button class="side-item" data-open="kontak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Kontak</button>
+        <h4 style="margin-top:14px">Lokasi</h4>
+        <button class="side-item" data-open="terminal"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/></svg>Terminal</button>
+      </aside>
+      <div class="finder-main">
+        <h2>Proyek</h2>
+        <p class="finder-sub">3 item · klik untuk membuka atau bertanya lebih lanjut</p>
+
+        <a class="proj" href="https://lokersumbar.info" target="_blank" rel="noopener" style="color:inherit">
+          <span class="tile t-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg></span>
+          <span>
+            <h3>LokerSumbar.info <span class="badge b-live">Live</span></h3>
+            <p>Portal lowongan kerja untuk Sumatera Barat yang saya dirikan dan kelola — membantu pencari kerja dan perusahaan lokal saling menemukan.</p>
+            <p class="meta">Laravel · Livewire · Filament</p>
+          </span>
+          <span class="chev">›</span>
+        </a>
+
+        <button class="proj" data-open="kontak">
+          <span class="tile t-spot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5L10 13 3.5 11 10 9z"/></svg></span>
+          <span>
+            <h3>AI Career Platform <span class="badge b-build">Sedang dibangun</span></h3>
+            <p>Platform karier berbasis AI: membantu menyusun CV, mencocokkan lowongan, dan menyiapkan diri menghadapi seleksi kerja.</p>
+            <p class="meta">Laravel · Vue · AI</p>
+          </span>
+          <span class="chev">›</span>
+        </button>
+
+        <button class="proj" data-open="tentang">
+          <span class="tile t-tentang"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v5h5v4h-5v9h-4v-9H5V8h5z"/></svg></span>
+          <span>
+            <h3>SIMRS Semen Padang Hospital <span class="badge b-work">Pekerjaan</span></h3>
+            <p>Sistem informasi rumah sakit: SIMRS, bridging BPJS &amp; JKN Mobile, rekam medis elektronik (EMR), dan SIMLAB.</p>
+            <p class="meta">Healthcare IT · Integrasi BPJS</p>
+          </span>
+          <span class="chev">›</span>
+        </button>
+      </div>
     </div>
   </section>
 
-  <footer>
-    <span>© <span id="year"></span> Egova Flavia · Padang, Sumatera Barat</span>
-    <span>disajikan dari TVBox di rumah · <span class="exit">exit 0</span></span>
-  </footer>
-</main>
+  <!-- ===== Jendela: Terminal ===== -->
+  <section class="window closed" id="win-terminal" data-app="terminal" data-title="Terminal" role="dialog" aria-label="Terminal">
+    <div class="titlebar">
+      <div class="lights">
+        <button class="light l-close" data-act="close" aria-label="Tutup jendela"><i>✕</i></button>
+        <button class="light l-min" data-act="min" aria-label="Minimalkan ke Dock"><i>−</i></button>
+        <button class="light l-max" data-act="max" aria-label="Perbesar jendela"><i>+</i></button>
+      </div>
+      <span class="win-title"><span class="tile t-terminal"><span class="glyph">&gt;_</span></span>egova@egovaos: ~</span>
+    </div>
+    <div class="term" id="term-body">
+      <div id="term-out"></div>
+      <div class="term-input-row">
+        <span class="prompt">egova@egovaos:~$</span>
+        <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Perintah terminal">
+      </div>
+    </div>
+    <div class="term-quick">
+      <button data-cmd="help">help</button>
+      <button data-cmd="whoami">whoami</button>
+      <button data-cmd="motto">motto</button>
+      <button data-cmd="server">server</button>
+      <button data-cmd="proyek">proyek</button>
+      <button data-cmd="kopi">kopi</button>
+    </div>
+  </section>
 
-<!-- COMMAND PALETTE -->
-<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Palet perintah">
-  <div class="palette-box">
-    <input id="paletteInput" type="text" placeholder="Ketik perintah atau tujuan…" autocomplete="off"
-           autocapitalize="off" spellcheck="false" aria-label="Cari perintah">
-    <ul class="palette-list" id="paletteList"></ul>
-    <div class="palette-foot">
-      <span><kbd>↑↓</kbd> pilih</span><span><kbd>Enter</kbd> jalankan</span><span><kbd>Esc</kbd> tutup</span>
+  <!-- ===== Jendela: Homeserver ===== -->
+  <section class="window closed" id="win-server" data-app="server" data-title="Homeserver" role="dialog" aria-label="Homeserver">
+    <div class="titlebar">
+      <div class="lights">
+        <button class="light l-close" data-act="close" aria-label="Tutup jendela"><i>✕</i></button>
+        <button class="light l-min" data-act="min" aria-label="Minimalkan ke Dock"><i>−</i></button>
+        <button class="light l-max" data-act="max" aria-label="Perbesar jendela"><i>+</i></button>
+      </div>
+      <span class="win-title"><span class="tile t-server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/></svg></span>Homeserver</span>
+    </div>
+    <div class="win-body">
+      <div class="neo">
+        <div class="neo-art" aria-hidden="true">      /\    /\    /\
+     /  \  /  \  /  \
+    / /\ \/ /\ \/ /\ \
+   / /  \  /  \  /  \ \
+  '-----''----''-----'
+   |  []    []    []  |
+   |__________________|
+      ||    ||    ||</div>
+        <table>
+          <tr><td>egova@tvbox</td><td>———————————————</td></tr>
+          <tr><td>Host</td><td>TVBox H96 Max W2</td></tr>
+          <tr><td>OS</td><td>Debian ARM64</td></tr>
+          <tr><td>Panel</td><td>aaPanel</td></tr>
+          <tr><td>Tunnel</td><td>Cloudflare Tunnel</td></tr>
+          <tr><td>Domain</td><td>egova.my.id</td></tr>
+          <tr><td>Peran</td><td>Menjalankan portofolio &amp; proyek saya</td></tr>
+          <tr><td>Status</td><td><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:7px"></span>Online, dari ruang tamu di Padang</td></tr>
+        </table>
+      </div>
+      <p class="lede" style="margin-top:18px;font-size:14.5px">Kotak TV kecil yang disulap jadi server beneran. Semua situs saya — termasuk halaman ini kalau nanti tayang — dilayani dari sini, keluar ke internet lewat Cloudflare Tunnel tanpa IP publik.</p>
+      <div class="svc-grid">
+        <div class="svc"><b><span class="dot"></span>egova.my.id</b><span>Portofolio pribadi, langsung produksi</span></div>
+        <div class="svc"><b><span class="dot"></span>aaPanel</b><span>Panel server, backup harian ke Drive</span></div>
+        <div class="svc"><b><span class="dot"></span>Cloudflare Tunnel</b><span>Akses publik &amp; panel terlindungi Access</span></div>
+        <div class="svc"><b><span class="dot"></span>Deploy GitHub</b><span>Push dari PC, pull &amp; verifikasi di TVBox</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Jendela: Kontak ===== -->
+  <section class="window closed" id="win-kontak" data-app="kontak" data-title="Kontak" role="dialog" aria-label="Kontak">
+    <div class="titlebar">
+      <div class="lights">
+        <button class="light l-close" data-act="close" aria-label="Tutup jendela"><i>✕</i></button>
+        <button class="light l-min" data-act="min" aria-label="Minimalkan ke Dock"><i>−</i></button>
+        <button class="light l-max" data-act="max" aria-label="Perbesar jendela"><i>+</i></button>
+      </div>
+      <span class="win-title"><span class="tile t-kontak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span>Kontak</span>
+    </div>
+    <div class="win-body">
+      <p class="eyebrow">Terbuka untuk kolaborasi</p>
+      <h2 class="cta-big">Punya ide?<br>Ayo ngobrol.</h2>
+      <p class="lede" style="margin-top:10px">Soal sistem rumah sakit, platform karier, homeserver, atau sekadar kopi di Padang — pintu saya terbuka.</p>
+
+      <a class="link-row" href="https://github.com/egovaflavia" target="_blank" rel="noopener">
+        <span class="tile t-gh"><svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span>
+        <span><b>GitHub</b><span>github.com/egovaflavia</span></span><span class="chev">›</span>
+      </a>
+      <a class="link-row" href="https://instagram.com/egova_flavia" target="_blank" rel="noopener">
+        <span class="tile t-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span><b>Instagram</b><span>@egova_flavia</span></span><span class="chev">›</span>
+      </a>
+      <a class="link-row" href="https://threads.net/@egova_flavia" target="_blank" rel="noopener">
+        <span class="tile t-th">@</span>
+        <span><b>Threads</b><span>@egova_flavia</span></span><span class="chev">›</span>
+      </a>
+      <a class="link-row" href="https://facebook.com/egovaflavia" target="_blank" rel="noopener">
+        <span class="tile t-fb">f</span>
+        <span><b>Facebook</b><span>Egova Riva Gustino</span></span><span class="chev">›</span>
+      </a>
+      <a class="link-row" href="https://lokersumbar.info" target="_blank" rel="noopener">
+        <span class="tile t-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg></span>
+        <span><b>LokerSumbar.info</b><span>Lowongan kerja Sumatera Barat</span></span><span class="chev">›</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="preview-tag">EgovaOS · dari homeserver di Padang</p>
+
+  <!-- Dock -->
+  <div class="dock-wrap">
+    <nav class="dock" id="dock" aria-label="Dock">
+      <button class="dock-btn" data-open="welcome" aria-label="Buka Selamat Datang">
+        <span class="tip">Selamat Datang</span>
+        <span class="tile t-welcome"><span class="glyph">E</span></span><span class="run"></span>
+      </button>
+      <button class="dock-btn" data-open="tentang" aria-label="Buka Tentang Saya">
+        <span class="tip">Tentang Saya</span>
+        <span class="tile t-tentang"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c1.2-4 4.6-6 8.5-6s7.3 2 8.5 6z"/></svg></span><span class="run"></span>
+      </button>
+      <button class="dock-btn" data-open="proyek" aria-label="Buka Proyek">
+        <span class="tip">Proyek</span>
+        <span class="tile t-proyek"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h5l2.2 2.6h7.8A1.5 1.5 0 0 1 21 8.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span class="run"></span>
+      </button>
+      <button class="dock-btn" data-open="terminal" aria-label="Buka Terminal">
+        <span class="tip">Terminal</span>
+        <span class="tile t-terminal"><span class="glyph">&gt;_</span></span><span class="run"></span>
+      </button>
+      <button class="dock-btn" data-open="server" aria-label="Buka Homeserver">
+        <span class="tip">Homeserver</span>
+        <span class="tile t-server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><circle cx="7.2" cy="7.25" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.2" cy="16.75" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="run"></span>
+      </button>
+      <button class="dock-btn" data-open="kontak" aria-label="Buka Kontak">
+        <span class="tip">Kontak</span>
+        <span class="tile t-kontak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span class="run"></span>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn" id="dock-spot" aria-label="Buka Spotlight">
+        <span class="tip">Spotlight</span>
+        <span class="tile t-spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><span class="run"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Spotlight -->
+  <div class="spot-wrap" id="spot-wrap">
+    <div class="spot" role="dialog" aria-label="Spotlight">
+      <div class="spot-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="spot-input" type="text" placeholder="Cari aplikasi…" autocomplete="off" aria-label="Cari aplikasi">
+      </div>
+      <div class="spot-list" id="spot-list"></div>
     </div>
   </div>
 </div>
@@ -413,230 +735,355 @@ footer .exit{color:var(--green)}
 <script>
 (function(){
   "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* clock + year */
-  var clock = document.getElementById("clock");
-  function tick(){
-    var d = new Date();
-    clock.textContent = "· " + d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) + " WIB";
-  }
-  tick(); setInterval(tick, 1000);
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  /* boot lines */
-  var bootEl = document.getElementById("boot");
-  var bootLines = [
-    "[ <span class='ok'>OK</span> ] cloudflare-tunnel.service — egova.my.id terhubung",
-    "[ <span class='ok'>OK</span> ] aapanel.service — situs disajikan dari TVBox H96 Max W2",
-    "[ <span class='ok'>OK</span> ] kopi.service — siap. selamat datang 👋"
-  ];
-  if (reduced) {
-    bootEl.innerHTML = bootLines.join("\n");
-  } else {
-    var bi = 0;
-    (function nextBoot(){
-      if (bi < bootLines.length) {
-        bootEl.innerHTML += (bi ? "\n" : "") + bootLines[bi++];
-        setTimeout(nextBoot, 340);
-      }
-    })();
-  }
-
-  /* ── interactive terminal ─────────────────────── */
-  var body = document.getElementById("termBody");
-  var form = document.getElementById("termForm");
-  var input = document.getElementById("termInput");
-  var history = [], hIdx = -1;
-
-  function print(html, cls){
-    var p = document.createElement("p");
-    if (cls) p.className = cls;
-    p.innerHTML = html;
-    body.appendChild(p);
-    body.scrollTop = body.scrollHeight;
-    return p;
-  }
-  function esc(s){
-    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  }
-
-  var COMMANDS = {
-    help: function(){
-      return "Perintah yang tersedia:\n" +
-        "  <b>whoami</b>   siapa Egova\n" +
-        "  <b>motto</b>    motto hidupnya\n" +
-        "  <b>server</b>   soal kotak TV di rumah\n" +
-        "  <b>proyek</b>   yang sedang dibangun\n" +
-        "  <b>stack</b>    peralatan sehari-hari\n" +
-        "  <b>kontak</b>   cara menyapa\n" +
-        "  <b>kopi</b>     ☕\n" +
-        "  <b>sudo</b>     coba saja\n" +
-        "  <b>clear</b>    bersihkan terminal";
-    },
-    whoami: function(){
-      return "<b>Egova Flavia</b> (@egovaflavia) — Web Architect &amp; Software Developer dari Padang, Sumatera Barat.\n" +
-        "Healthcare IT di Semen Padang Hospital, founder <span class='g'>LokerSumbar.info</span>, pengoprek homeserver.";
-    },
-    motto: function(){
-      return "<span class='a'>“agak-agak kiro-kiro”</span> — kira-kira, tapi pakai perasaan.\n" +
-        "Tidak semua hal harus presisi sejak awal; yang penting jalan, lalu dirawat.";
-    },
-    server: function(){
-      return "Situs ini hidup di <b>TVBox H96 Max W2</b> di rumah saya.\n" +
-        "Debian 13 ARM64 · aaPanel · Cloudflare Tunnel · backup otomatis tiap malam.\n" +
-        "Kecil-kecil cabe rawit 🌶️";
-    },
-    proyek: function(){
-      return "1. <span class='g'>LokerSumbar.info</span> — portal loker Sumatera Barat [live]\n" +
-        "2. <span class='a'>AI Career Platform</span> — sedang dibangun\n" +
-        "3. SIMRS &amp; kawan-kawan di Semen Padang Hospital [dipakai tiap hari]\n" +
-        "Gulir ke bagian 02 untuk ceritanya.";
-    },
-    stack: function(){
-      return "backend/   <b>Laravel 12/13</b> · Livewire 3 · Filament 4\n" +
-        "frontend/  <b>Vue 3</b> · Tailwind CSS\n" +
-        "database/  <b>MySQL</b> · PostgreSQL\n" +
-        "infra/     <b>Docker</b> · Debian · Cloudflare Tunnel";
-    },
-    kontak: function(){
-      return "github    <a href='https://github.com/egovaflavia' target='_blank' rel='noopener'>github.com/egovaflavia</a>\n" +
-        "instagram <a href='https://instagram.com/egova_flavia' target='_blank' rel='noopener'>@egova_flavia</a>\n" +
-        "threads   <a href='https://threads.net/@egova_flavia' target='_blank' rel='noopener'>@egova_flavia</a>\n" +
-        "Terbuka untuk kolaborasi 🤝";
-    },
-    kopi: function(){
-      return "☕ Menyeduh… selesai.\n" +
-        "Kopi pertama untuk kode, kopi kedua untuk berani deploy ke produksi.";
-    },
-    sudo: function(){
-      return "<span class='a'>egova is not in the sudoers file.</span> Kejadian ini akan dilaporkan… ke Egova sendiri. 😄\n" +
-        "Tapi kalau mau kolaborasi, tidak perlu sudo — cukup sapa saja.";
-    },
-    halo: function(){ return "Halo juga! 👋 Ketik <b>help</b> untuk melihat perintah."; },
-    hai: function(){ return COMMANDS.halo(); },
-    tanggal: function(){
-      return new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-    }
+  var APPS = {
+    welcome:{title:"Selamat Datang", desc:"Halo, saya Egova Flavia", tile:"t-welcome", glyph:"E"},
+    tentang:{title:"Tentang Saya", desc:"Egova Flavia · Padang, Sumatera Barat", tile:"t-tentang", glyph:"☺"},
+    proyek:{title:"Proyek", desc:"LokerSumbar · AI Career Platform · SIMRS", tile:"t-proyek", glyph:"▦"},
+    terminal:{title:"Terminal", desc:"Ketik help, motto, kopi…", tile:"t-terminal", glyph:">_"},
+    server:{title:"Homeserver", desc:"TVBox H96 Max W2 · Debian ARM64", tile:"t-server", glyph:"▤"},
+    kontak:{title:"Kontak", desc:"GitHub · Instagram · Threads · Facebook", tile:"t-kontak", glyph:"@"}
   };
-  COMMANDS["?"] = COMMANDS.help;
+  var zTop = 20;
+  var wins = {};
+  document.querySelectorAll(".window").forEach(function(w){ wins[w.dataset.app] = w; });
+  var activeApp = document.getElementById("active-app");
 
-  function run(raw){
-    var cmd = raw.trim().toLowerCase();
-    print("<span class='u'>egova@tvbox</span>:<span class='p'>~</span>$ " + esc(raw), "cmd");
-    if (!cmd) return;
-    if (cmd === "clear") { body.innerHTML = ""; return; }
-    if (cmd.indexOf("sudo ") === 0) { print(COMMANDS.sudo(), "out"); return; }
-    if (COMMANDS[cmd]) { print(COMMANDS[cmd](), "out"); return; }
-    print("zsh: command not found: " + esc(cmd) + " — ketik <b>help</b> ya.", "out");
+  function dockBtn(app){ return document.querySelector('.dock-btn[data-open="'+app+'"]'); }
+  function refreshDock(){
+    Object.keys(APPS).forEach(function(app){
+      var b = dockBtn(app);
+      if(b) b.classList.toggle("running", !wins[app].classList.contains("closed"));
+    });
   }
-
-  print("Selamat datang di terminal Egova. Ketik <b>help</b> atau sentuh perintah cepat di bawah.", "out");
-  print("Coba juga <span class='a'>motto</span>, <span class='a'>server</span>, atau <span class='a'>kopi</span> ☕", "out");
-
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var v = input.value;
-    if (v.trim()) { history.unshift(v); hIdx = -1; }
-    run(v);
-    input.value = "";
-  });
-  input.addEventListener("keydown", function(e){
-    if (e.key === "ArrowUp") {
-      e.preventDefault();
-      if (hIdx < history.length - 1) input.value = history[++hIdx] || "";
-    } else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      hIdx = Math.max(-1, hIdx - 1);
-      input.value = hIdx >= 0 ? history[hIdx] : "";
+  function focusWin(app){
+    Object.keys(wins).forEach(function(k){ wins[k].classList.toggle("focused", k===app); });
+    wins[app].style.zIndex = ++zTop;
+    activeApp.textContent = APPS[app].title;
+  }
+  function openWin(app){
+    var w = wins[app]; if(!w) return;
+    var wasClosed = w.classList.contains("closed");
+    w.classList.remove("closed","minimizing");
+    if(wasClosed){
+      w.classList.remove("opening"); void w.offsetWidth; w.classList.add("opening");
     }
-  });
-  document.getElementById("terminal").addEventListener("click", function(e){
-    if (e.target.tagName !== "A" && e.target.tagName !== "BUTTON") input.focus();
-  });
-
-  var chipCmds = ["help","whoami","motto","server","proyek","kopi","sudo"];
-  var chipsEl = document.getElementById("chips");
-  chipCmds.forEach(function(c){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = c;
-    b.addEventListener("click", function(){ run(c); input.focus(); });
-    chipsEl.appendChild(b);
-  });
-
-  /* ── command palette ──────────────────────────── */
-  var palette = document.getElementById("palette");
-  var pInput = document.getElementById("paletteInput");
-  var pList = document.getElementById("paletteList");
-  var actions = [
-    {cmd:"cd ~/tentang",  label:"Satu orang, tiga topi",        go:function(){ jump("tentang"); }},
-    {cmd:"cd ~/proyek",   label:"Yang sedang dibangun",          go:function(){ jump("proyek"); }},
-    {cmd:"neofetch",      label:"Server di ruang tamu",          go:function(){ jump("server"); }},
-    {cmd:"ls ~/stack",    label:"Peralatan sehari-hari",         go:function(){ jump("stack"); }},
-    {cmd:"./ngobrol.sh",  label:"Punya ide? Ayo ngobrol",        go:function(){ jump("kontak"); }},
-    {cmd:"$ motto",       label:"Jalankan di terminal",          go:function(){ termRun("motto"); }},
-    {cmd:"$ kopi",        label:"Seduh kopi di terminal",        go:function(){ termRun("kopi"); }},
-    {cmd:"open github",   label:"github.com/egovaflavia ↗",     go:function(){ window.open("https://github.com/egovaflavia","_blank","noopener"); }},
-    {cmd:"open lokersumbar", label:"lokersumbar.info ↗",         go:function(){ window.open("https://lokersumbar.info","_blank","noopener"); }}
-  ];
-  var filtered = actions, sel = 0;
-
-  function jump(id){
-    document.getElementById(id).scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    focusWin(app); refreshDock();
+    if(app === "terminal"){
+      setTimeout(function(){ document.getElementById("term-input").focus(); }, 60);
+    }
   }
-  function termRun(c){
-    jump("terminal");
-    setTimeout(function(){ run(c); input.focus(); }, reduced ? 0 : 450);
+  function closeWin(app){
+    wins[app].classList.add("closed");
+    wins[app].classList.remove("focused","maximized");
+    refreshDock();
+    // fokus ke jendela teratas yang masih terbuka
+    var best = null, bestZ = -1;
+    Object.keys(wins).forEach(function(k){
+      if(!wins[k].classList.contains("closed")){
+        var z = parseInt(wins[k].style.zIndex||"10",10);
+        if(z > bestZ){ bestZ = z; best = k; }
+      }
+    });
+    if(best) focusWin(best); else activeApp.textContent = "Finder";
   }
-  function renderPalette(){
-    pList.innerHTML = "";
-    if (!filtered.length) {
-      var li = document.createElement("li");
-      li.innerHTML = "<button type='button' disabled>tidak ada perintah yang cocok…</button>";
-      pList.appendChild(li);
+  function minimizeWin(app){
+    var w = wins[app];
+    w.classList.add("minimizing");
+    setTimeout(function(){
+      w.classList.add("closed"); w.classList.remove("minimizing","focused");
+      refreshDock();
+    }, 230);
+  }
+
+  document.addEventListener("click", function(e){
+    var opener = e.target.closest("[data-open]");
+    if(opener){ openWin(opener.dataset.open); hideMenus(); return; }
+    var light = e.target.closest(".light");
+    if(light){
+      var w = light.closest(".window"), app = w.dataset.app;
+      if(light.dataset.act === "close") closeWin(app);
+      else if(light.dataset.act === "min") minimizeWin(app);
+      else if(light.dataset.act === "max"){ w.classList.toggle("maximized"); focusWin(app); }
       return;
     }
-    filtered.forEach(function(a, i){
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button";
-      if (i === sel) b.className = "sel";
-      b.innerHTML = "<span class='cmd'>" + esc(a.cmd) + "</span><span>" + esc(a.label) + "</span>";
-      b.addEventListener("click", function(){ closePalette(); a.go(); });
-      li.appendChild(b);
-      pList.appendChild(li);
-    });
-  }
-  function openPalette(){
-    palette.classList.add("open");
-    pInput.value = ""; filtered = actions; sel = 0;
-    renderPalette();
-    setTimeout(function(){ pInput.focus(); }, 30);
-  }
-  function closePalette(){ palette.classList.remove("open"); }
+    if(!e.target.closest(".menu-pop") && !e.target.closest("[data-menu]") && !e.target.closest("#cc-btn")) hideMenus();
+  });
+  Object.keys(wins).forEach(function(app){
+    wins[app].addEventListener("pointerdown", function(){ focusWin(app); });
+  });
 
-  document.getElementById("paletteOpen").addEventListener("click", openPalette);
-  palette.addEventListener("click", function(e){ if (e.target === palette) closePalette(); });
-  pInput.addEventListener("input", function(){
-    var q = pInput.value.trim().toLowerCase();
-    filtered = actions.filter(function(a){
-      return (a.cmd + " " + a.label).toLowerCase().indexOf(q) !== -1;
+  /* ---- Seret jendela ---- */
+  document.querySelectorAll(".titlebar").forEach(function(bar){
+    bar.addEventListener("pointerdown", function(e){
+      if(e.target.closest(".light")) return;
+      var w = bar.closest(".window");
+      if(w.classList.contains("maximized") || window.innerWidth <= 760) return;
+      var r = w.getBoundingClientRect();
+      var dx = e.clientX - r.left, dy = e.clientY - r.top;
+      bar.setPointerCapture(e.pointerId);
+      function move(ev){
+        var x = Math.min(Math.max(ev.clientX - dx, -r.width + 140), window.innerWidth - 90);
+        var y = Math.min(Math.max(ev.clientY - dy, 36), window.innerHeight - 110);
+        w.style.left = x + "px"; w.style.top = y + "px";
+      }
+      function up(){
+        bar.removeEventListener("pointermove", move);
+        bar.removeEventListener("pointerup", up);
+        bar.removeEventListener("pointercancel", up);
+      }
+      bar.addEventListener("pointermove", move);
+      bar.addEventListener("pointerup", up);
+      bar.addEventListener("pointercancel", up);
     });
-    sel = 0; renderPalette();
+    bar.addEventListener("dblclick", function(e){
+      if(e.target.closest(".light")) return;
+      bar.closest(".window").classList.toggle("maximized");
+    });
   });
-  pInput.addEventListener("keydown", function(e){
-    if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(filtered.length - 1, sel + 1); renderPalette(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, sel - 1); renderPalette(); }
-    else if (e.key === "Enter" && filtered[sel]) { var a = filtered[sel]; closePalette(); a.go(); }
+
+  /* ---- Dock magnification ---- */
+  var dock = document.getElementById("dock");
+  var dockTiles = Array.prototype.slice.call(dock.querySelectorAll(".dock-btn .tile"));
+  if(window.matchMedia("(pointer:fine)").matches){
+    dock.addEventListener("mousemove", function(e){
+      dockTiles.forEach(function(t){
+        var r = t.getBoundingClientRect();
+        var d = Math.abs(e.clientX - (r.left + r.width/2));
+        var s = 1 + 0.55 * Math.max(0, 1 - d/130);
+        t.style.transform = "scale(" + s.toFixed(3) + ")";
+      });
+    });
+    dock.addEventListener("mouseleave", function(){
+      dockTiles.forEach(function(t){ t.style.transform = ""; });
+    });
+  }
+
+  /* ---- Jam WIB ---- */
+  var clock = document.getElementById("clock");
+  function tick(){
+    try{
+      var now = new Date();
+      var date = new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"short",day:"numeric",month:"short"}).format(now);
+      var time = new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).format(now).replace(":",".");
+      clock.textContent = date + "  " + time + " WIB";
+    }catch(err){ clock.textContent = ""; }
+  }
+  tick(); setInterval(tick, 10000);
+
+  /* ---- Menu bar & pusat kontrol ---- */
+  var pop = document.getElementById("menu-pop");
+  var MENUS = {
+    os: function(){
+      return '<div class="head">EgovaOS</div>' +
+        item("tentang","Tentang Egova Flavia") + item("welcome","Selamat Datang") + "<hr>" +
+        '<button data-menu-act="dark">Mode Gelap<span class="key">' + (document.body.classList.contains("dark") ? "Nyala" : "Mati") + "</span></button>" +
+        '<button data-menu-act="spot">Spotlight<span class="key">Ctrl K</span></button>';
+    },
+    file: function(){
+      return item("proyek","Buka Proyek") + item("terminal","Buka Terminal") + item("server","Buka Homeserver") +
+        "<hr>" + item("kontak","Hubungi Saya");
+    },
+    window: function(){
+      return Object.keys(APPS).map(function(app){
+        var open = !wins[app].classList.contains("closed");
+        return '<button data-open="' + app + '">' + APPS[app].title +
+          '<span class="key">' + (open ? "● terbuka" : "") + "</span></button>";
+      }).join("");
+    },
+    help: function(){
+      return '<button data-menu-act="spot">Cari dengan Spotlight<span class="key">Ctrl K</span></button>' +
+        '<button data-menu-act="term-help">Perintah Terminal</button>' +
+        "<hr>" + item("kontak","Tanya langsung ke Egova");
+    }
+  };
+  function item(app,label){ return '<button data-open="' + app + '">' + label + "</button>"; }
+  function hideMenus(){
+    pop.classList.remove("show");
+    document.querySelectorAll("[data-menu]").forEach(function(b){ b.classList.remove("on"); });
+  }
+  function showPop(html, anchorBtn){
+    pop.innerHTML = html;
+    var r = anchorBtn.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 250)) + "px";
+    pop.style.right = "auto";
+    pop.classList.add("show");
+  }
+  document.querySelectorAll("[data-menu]").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var was = btn.classList.contains("on");
+      hideMenus();
+      if(!was){ btn.classList.add("on"); showPop(MENUS[btn.dataset.menu](), btn); }
+    });
   });
-  document.addEventListener("keydown", function(e){
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      palette.classList.contains("open") ? closePalette() : openPalette();
-    } else if (e.key === "Escape") {
-      closePalette();
+  document.getElementById("cc-btn").addEventListener("click", function(e){
+    e.stopPropagation();
+    var was = pop.classList.contains("show") && pop.dataset.kind === "cc";
+    hideMenus();
+    if(was){ pop.dataset.kind = ""; return; }
+    pop.dataset.kind = "cc";
+    showPop(
+      '<div class="head">Pusat Kontrol</div>' +
+      '<div class="cc-row"><span>Wi-Fi<small>EgovaHome · Padang</small></span>' +
+        '<button class="switch" role="switch" aria-checked="true" data-cc="wifi" aria-label="Wi-Fi"></button></div>' +
+      '<div class="cc-row"><span>Mode Gelap<small>Tampilan jendela</small></span>' +
+        '<button class="switch" role="switch" aria-checked="' + document.body.classList.contains("dark") + '" data-cc="dark" aria-label="Mode gelap"></button></div>' +
+      '<div class="cc-row"><span>Homeserver<small>TVBox H96 Max W2</small></span>' +
+        '<span style="margin-left:auto;font-size:12.5px;font-weight:700;color:#128a3e">Online</span></div>',
+      this);
+    pop.style.left = "auto";
+    pop.style.right = "10px";
+  });
+  pop.addEventListener("click", function(e){
+    var sw = e.target.closest(".switch");
+    if(sw){
+      var on = sw.getAttribute("aria-checked") !== "true";
+      sw.setAttribute("aria-checked", String(on));
+      if(sw.dataset.cc === "dark") document.body.classList.toggle("dark", on);
+      return;
+    }
+    var act = e.target.closest("[data-menu-act]");
+    if(act){
+      hideMenus();
+      if(act.dataset.menuAct === "dark") document.body.classList.toggle("dark");
+      else if(act.dataset.menuAct === "spot") openSpot();
+      else if(act.dataset.menuAct === "term-help"){ openWin("terminal"); runCmd("help"); }
     }
   });
+
+  /* ---- Spotlight ---- */
+  var spotWrap = document.getElementById("spot-wrap");
+  var spotInput = document.getElementById("spot-input");
+  var spotList = document.getElementById("spot-list");
+  var spotSel = 0, spotResults = [];
+  function renderSpot(){
+    var q = spotInput.value.trim().toLowerCase();
+    spotResults = Object.keys(APPS).filter(function(app){
+      return !q || (APPS[app].title + " " + APPS[app].desc).toLowerCase().indexOf(q) !== -1;
+    });
+    spotSel = Math.min(spotSel, Math.max(0, spotResults.length - 1));
+    if(!spotResults.length){
+      spotList.innerHTML = '<p class="spot-empty">Tidak ada hasil untuk “' + spotInput.value + '”</p>';
+      return;
+    }
+    spotList.innerHTML = spotResults.map(function(app,i){
+      return '<button class="spot-item' + (i===spotSel ? " sel" : "") + '" data-spot="' + app + '">' +
+        '<span class="tile ' + APPS[app].tile + '"><span class="glyph" style="font-size:16px">' + APPS[app].glyph + "</span></span>" +
+        "<span><b>" + APPS[app].title + "</b><span>" + APPS[app].desc + "</span></span></button>";
+    }).join("");
+  }
+  function openSpot(){
+    spotWrap.classList.add("show");
+    spotInput.value = ""; spotSel = 0; renderSpot();
+    setTimeout(function(){ spotInput.focus(); }, 30);
+  }
+  function closeSpot(){ spotWrap.classList.remove("show"); }
+  document.getElementById("spot-btn").addEventListener("click", openSpot);
+  document.getElementById("dock-spot").addEventListener("click", openSpot);
+  spotWrap.addEventListener("click", function(e){ if(e.target === spotWrap) closeSpot(); });
+  spotList.addEventListener("click", function(e){
+    var it = e.target.closest("[data-spot]");
+    if(it){ closeSpot(); openWin(it.dataset.spot); }
+  });
+  spotInput.addEventListener("input", function(){ spotSel = 0; renderSpot(); });
+  spotInput.addEventListener("keydown", function(e){
+    if(e.key === "ArrowDown"){ e.preventDefault(); spotSel = Math.min(spotSel+1, spotResults.length-1); renderSpot(); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); spotSel = Math.max(spotSel-1, 0); renderSpot(); }
+    else if(e.key === "Enter" && spotResults[spotSel]){ closeSpot(); openWin(spotResults[spotSel]); }
+  });
+  document.addEventListener("keydown", function(e){
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){
+      e.preventDefault();
+      spotWrap.classList.contains("show") ? closeSpot() : openSpot();
+    }
+    if(e.key === "Escape"){ closeSpot(); hideMenus(); }
+  });
+
+  /* ---- Terminal ---- */
+  var termOut = document.getElementById("term-out");
+  var termInput = document.getElementById("term-input");
+  var termBody = document.getElementById("term-body");
+  var history = [], histIdx = -1;
+  function print(html){
+    var div = document.createElement("div");
+    div.className = "term-line";
+    div.innerHTML = html;
+    termOut.appendChild(div);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  var CMDS = {
+    help: function(){
+      print('<span class="y">Perintah yang tersedia:</span>\n' +
+        '  <span class="c">whoami</span>   siapa Egova\n' +
+        '  <span class="c">motto</span>    motto hidup\n' +
+        '  <span class="c">proyek</span>   daftar proyek\n' +
+        '  <span class="c">server</span>   soal homeserver\n' +
+        '  <span class="c">stack</span>    teknologi andalan\n' +
+        '  <span class="c">kontak</span>   cara menghubungi\n' +
+        '  <span class="c">kopi</span>     pesan kopi\n' +
+        '  <span class="c">clear</span>    bersihkan layar');
+    },
+    whoami: function(){
+      print('<span class="g">Egova Flavia</span> (@egovaflavia) — Web Architect dari Padang, Sumatera Barat.\n' +
+        'Healthcare IT di Semen Padang Hospital, founder LokerSumbar,\nsedang membangun AI Career Platform.');
+    },
+    motto: function(){ print('<span class="p">“agak-agak kiro-kiro”</span> — kira-kira, tapi pakai perhitungan.'); },
+    proyek: function(){
+      print('1. <span class="g">LokerSumbar.info</span>        portal lowongan Sumatera Barat (live)\n' +
+        '2. <span class="y">AI Career Platform</span>      sedang dibangun\n' +
+        '3. <span class="c">SIMRS Semen Padang</span>      SIMRS, BPJS &amp; JKN Mobile, EMR, SIMLAB');
+      openWin("proyek");
+    },
+    server: function(){
+      print('Host    : TVBox H96 Max W2\nOS      : Debian ARM64\nPanel   : aaPanel\nTunnel  : Cloudflare Tunnel\nStatus  : <span class="g">online</span> dari ruang tamu di Padang');
+    },
+    stack: function(){ print('Laravel · Livewire · Filament · Vue · MySQL · Debian · Cloudflare'); },
+    kontak: function(){
+      print('GitHub    github.com/egovaflavia\nInstagram @egova_flavia\nThreads   @egova_flavia\nFacebook  Egova Riva Gustino');
+      openWin("kontak");
+    },
+    kopi: function(){
+      print('      ( (\n       ) )\n    ┌──────┐\n    │ <span class="y">KOPI</span> │\n    └──────┘\nKopi diseduh. Sekarang ayo ngoding. ☕');
+    },
+    sudo: function(){ print('<span class="p">egova is not in the sudoers file.</span> Kejadian ini akan dilaporkan… ke Egova sendiri.'); },
+    tanggal: function(){
+      print(new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date()) + " WIB");
+    },
+    clear: function(){ termOut.innerHTML = ""; }
+  };
+  CMDS["sudo kopi"] = function(){ print('<span class="g">Permission granted.</span> Kopi level admin disajikan.'); CMDS.kopi(); };
+  function runCmd(raw){
+    var cmd = raw.trim().toLowerCase();
+    print('<span class="g">egova@egovaos:~$</span> ' + esc(raw));
+    if(!cmd) return;
+    if(CMDS[cmd]) CMDS[cmd]();
+    else if(cmd.indexOf("sudo") === 0) CMDS.sudo();
+    else print('zsh: command not found: ' + esc(cmd) + ' — coba ketik <span class="c">help</span>');
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+  print('Selamat datang di <span class="g">EgovaOS Terminal</span> — ketik <span class="c">help</span> untuk mulai.');
+  termInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+      var v = termInput.value;
+      if(v.trim()){ history.unshift(v); histIdx = -1; }
+      termInput.value = "";
+      runCmd(v);
+    } else if(e.key === "ArrowUp"){
+      e.preventDefault();
+      if(histIdx < history.length - 1){ histIdx++; termInput.value = history[histIdx]; }
+    } else if(e.key === "ArrowDown"){
+      e.preventDefault();
+      if(histIdx > 0){ histIdx--; termInput.value = history[histIdx]; }
+      else { histIdx = -1; termInput.value = ""; }
+    }
+  });
+  termBody.addEventListener("click", function(){ termInput.focus(); });
+  document.querySelectorAll("[data-cmd]").forEach(function(b){
+    b.addEventListener("click", function(){ runCmd(b.dataset.cmd); termInput.focus(); });
+  });
+
+  refreshDock();
 })();
 </script>
 </body>
